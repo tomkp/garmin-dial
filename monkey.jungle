@@ -1,0 +1,5 @@
+project.manifest = manifest.xml
+base.sourcePath = source
+
+# The made-up readings in source/Demo.mc go only into `scripts/sim.sh demo`.
+base.excludeAnnotations = demo

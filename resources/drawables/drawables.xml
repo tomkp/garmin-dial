@@ -1,0 +1,5 @@
+<drawables>
+    <!-- scripts/drawables.py draws both -->
+    <bitmap id="LauncherIcon" filename="launcher_icon.png" dithering="none"/>
+    <bitmap id="Checker" filename="checker.png" dithering="none"/>
+</drawables>

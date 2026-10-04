@@ -1,0 +1,2 @@
+# Built on top of monkey.jungle by `scripts/test.sh`: the tests.
+base.sourcePath = $(base.sourcePath);test

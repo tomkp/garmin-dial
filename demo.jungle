@@ -1,0 +1,3 @@
+# Built on top of monkey.jungle by `scripts/sim.sh demo`: made-up readings in
+# place of the watch's.
+base.excludeAnnotations = live

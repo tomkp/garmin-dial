@@ -1,0 +1,18 @@
+# What monkeyc builds
+bin/
+gen/
+mir/
+*.prg
+*.iq
+*.prg.debug.xml
+
+# The developer key signs every build; keep it out of git, and keep it:
+# the Connect IQ store only takes updates signed with the same key
+developer_key.der
+developer_key.pem
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
