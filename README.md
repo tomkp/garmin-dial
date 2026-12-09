@@ -4,10 +4,11 @@ An analog watch face for the Garmin Forerunner 165 (and 165 Music), laid
 out like a chronograph: hands over three small gauges, for heart rate,
 steps and the battery, with the date and VO2 max round the dial.
 
-![Awake](screenshots/awake.png) ![Always on](screenshots/always-on.png)
+![Awake](screenshots/awake.png) ![Step goal reached](screenshots/goal.png) ![Always on](screenshots/always-on.png)
 
-Awake, three quarters of the way to the day's step goal, and always on. At
-the watch's 390 by 390.
+Awake, three quarters of the way to the day's step goal; with the goal
+reached, the steps and their whole arc yellow; and always on. At the
+watch's 390 by 390.
 
 **[tomkp.github.io/garmin-dial](https://tomkp.github.io/garmin-dial/)** · **[Install it](#install-it)** · [What it shows](#what-it-shows) · [Building it yourself](#building-it-yourself)
 
