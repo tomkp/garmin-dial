@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dial Face: an analog watch face for the Garmin Forerunner 165</title>
+<meta name="description" content="A free, open-source analog watch face for the Garmin Forerunner 165 and 165 Music, laid out like a chronograph: hands over gauges for heart rate, steps and the battery, with the date and VO2 max round the dial.">
+<meta name="theme-color" content="#000000">
+<style>
+:root{--bg:#000;--panel:#0b0c0d;--dim:#2a2c30;--track:#4a4d52;--grey:#8a8d93;--ink:#f2f0ea;--signal:#ffc21a;--heart:#ff453a;--green:#4ade80}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0}
+main{max-width:46rem;margin:0 auto;padding:3rem 1.25rem 4rem}
+a{color:var(--ink);text-underline-offset:.2em}
+a:hover{color:var(--signal)}
+.label{font:600 .75rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--grey)}
+h1{font-size:clamp(2.6rem,9vw,4.2rem);line-height:1;margin:.6rem 0 1rem;letter-spacing:-.02em}
+h2{font-size:1.5rem;margin:0 0 1rem;line-height:1.2}
+p{margin:0 0 1rem}
+.lede{font-size:1.2rem;max-width:34rem}
+.muted{color:var(--grey)}
+.rule{height:14px;margin:3rem 0;background:linear-gradient(90deg,var(--ink) 3px,transparent 3px) 0 0/60px 14px repeat-x,linear-gradient(90deg,var(--track) 2px,transparent 2px) 0 4px/12px 6px repeat-x}
+.shots{display:flex;gap:1rem;margin:2rem 0;flex-wrap:wrap}
+.shots figure{margin:0;flex:1 1 11rem;max-width:17rem}
+.shots img{display:block;width:100%;height:auto;border-radius:50%;border:6px solid #17181a}
+.shots figcaption{text-align:center;margin-top:.6rem}
+.buttons{display:flex;gap:.75rem;flex-wrap:wrap;margin:1.5rem 0 .75rem}
+.button{display:inline-block;padding:.8rem 1.2rem;border-radius:999px;background:var(--signal);color:#000;font-weight:700;text-decoration:none}
+.button:hover{background:var(--ink);color:#000}
+.button.ghost{background:transparent;color:var(--ink);border:1px solid var(--track)}
+.button.ghost:hover{border-color:var(--ink);background:transparent;color:var(--ink)}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 1.5rem 3.2rem}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:-.1rem;width:2.2rem;height:2.2rem;border-radius:50%;border:1px solid var(--track);display:grid;place-items:center;font:600 .95rem ui-monospace,Menlo,monospace;color:var(--signal)}
+ol.steps strong{display:block;margin-bottom:.2rem}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#17181a;padding:.1em .35em;border-radius:4px}
+.table{overflow-x:auto;margin:0 0 1rem}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:.5rem .9rem .5rem 0;border-bottom:1px solid #1d1f21;white-space:nowrap;vertical-align:top}
+th{font:600 .7rem/1.4 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+td.wrap{white-space:normal}
+.signal{color:var(--signal)}.heart{color:var(--heart)}.green{color:var(--green)}
+footer{color:var(--grey);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<p class="label">Watch face · Garmin Forerunner 165</p>
+<h1>Dial Face</h1>
+<p class="lede">An analog watch face laid out like a chronograph: hands over three small gauges, for heart rate, steps and the battery.</p>
+<div class="buttons">
+<a class="button" href="#install">Install it</a>
+<a class="button ghost" href="https://github.com/tomkp/garmin-dial">View on GitHub</a>
+</div>
+<div class="shots">
+<figure><img src="https://raw.githubusercontent.com/tomkp/garmin-dial/main/screenshots/awake.png" width="390" height="390" alt="Dial Face awake at 7:20: Sun 4 Oct round the top, heart rate 54, 7614 steps, battery 76%, and VO2 max 52 round the bottom, with a yellow seconds hand"><figcaption class="label">Awake</figcaption></figure>
+<figure><img src="https://raw.githubusercontent.com/tomkp/garmin-dial/main/screenshots/always-on.png" width="390" height="390" alt="Dial Face always on: the hour marks, the hands and the date in grey"><figcaption class="label">Always on</figcaption></figure>
+</div>
+<div class="rule"></div>
+<section>
+<h2>What it shows</h2>
+<div class="table"><table>
+<tr><th>Where</th><th>What</th></tr>
+<tr><td>Hands</td><td class="wrap">Hour and minute hands in off-white. While the watch is awake, a thin <span class="signal">yellow</span> seconds hand sweeps over them.</td></tr>
+<tr><td>9 o'clock</td><td class="wrap">Heart rate. The <span class="heart">red</span> arc is how hard your heart is working, from your resting heart rate to the top of heart rate zone 5.</td></tr>
+<tr><td>3 o'clock</td><td class="wrap">Today's steps. The <span class="signal">yellow</span> arc fills toward your step goal, and the count turns yellow once you've reached it.</td></tr>
+<tr><td>6 o'clock</td><td class="wrap">Battery. <span class="heart">Red</span> at 15% and under, <span class="green">green</span> while charging.</td></tr>
+<tr><td>Round the dial</td><td class="wrap">The date across the top and VO2 max across the bottom, from the watch's performance stats.</td></tr>
+</table></div>
+<p class="muted">With Always On turned on, the dial goes down to grey hour marks, hands and date, half of it blacked out by a checkerboard that moves a pixel every minute, to protect the screen. There are no settings.</p>
+</section>
+<div class="rule"></div>
+<section id="install">
+<h2>Install it</h2>
+<p class="muted">It goes onto the watch over USB, from a computer.</p>
+<div class="buttons">
+<a class="button" href="https://github.com/tomkp/garmin-dial/releases/latest/download/DialFace-fr165.prg">Download for Forerunner 165</a>
+<a class="button" href="https://github.com/tomkp/garmin-dial/releases/latest/download/DialFace-fr165m.prg">Download for 165 Music</a>
+</div>
+<p class="muted">The Music is the model that can store songs. The model's name is on the box, and on the watch under Settings → System → About.</p>
+<ol class="steps" style="margin-top:2rem">
+<li><strong>Download the file for your watch</strong>Use one of the two buttons above.</li>
+<li><strong>Plug the watch into the computer</strong>On Windows it shows up in File Explorer, like a USB stick. On a Mac it doesn't show up in Finder: install <a href="https://openmtp.ganeshrvel.com">OpenMTP</a> (free), open it, and the watch appears on the right-hand side.</li>
+<li><strong>Copy the file into <code>GARMIN/APPS</code></strong>Drag the <code>.prg</code> file into the watch's <code>GARMIN</code> → <code>APPS</code> folder. Then eject the watch and unplug it.</li>
+<li><strong>Choose it on the watch</strong>Hold the <b>UP</b> button → <b>Watch Face</b> → scroll to <b>Dial Face</b> and select it.</li>
+</ol>
+<p class="muted">If it isn't in the list, the file is probably the one for the other model: delete it from <code>GARMIN/APPS</code> and copy the right one.</p>
+</section>
+<div class="rule"></div>
+<footer>
+<p>Free and open source, under the MIT licence. <a href="https://github.com/tomkp/garmin-dial">Source, details and build instructions on GitHub</a>.</p>
+<p>See also <a href="https://tomkp.github.io/garmin-dots/">Dot Face</a>, a dot-matrix watch face, and <a href="https://tomkp.github.io/garmin-pacer/">Pacer</a>, a race data field, for the same watch.</p>
+<p>Not affiliated with Garmin. Garmin and Forerunner are trademarks of Garmin Ltd.</p>
+</footer>
+</main>
+</body>
+</html>

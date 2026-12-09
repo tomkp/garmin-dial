@@ -1,7 +1,7 @@
 import Toybox.Lang;
 
 //! The face's words and numbers. The day and month are in English capitals,
-//! as on Dot Face and Mono Face.
+//! as on Dot Face.
 module Format {
     const DAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"] as Array<String>;
     const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"] as Array<String>;
